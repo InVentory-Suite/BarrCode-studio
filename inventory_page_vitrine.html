@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InVentory — L'inventaire à portée de main</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        skybrand: {
+                            light: '#E4F5FF',
+                            mid: '#9AD8F7',
+                            primary: '#4FB3E8',
+                            dark: '#1769AA',
+                            navy: '#1F2A33',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -10px rgba(23, 105, 170, 0.12)',
+                        'card': '0 4px 20px -2px rgba(31, 42, 51, 0.06)',
+                        'phone': '0 25px 50px -12px rgba(23, 105, 170, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', system-ui, sans-serif;
+            background-color: #F4F9FD;
+            color: #1F2A33;
+        }
+        .hero-gradient {
+            background: linear-gradient(180deg, #4FB3E8 0%, #9AD8F7 55%, #E4F5FF 100%);
+        }
+        .metal-btn {
+            background: linear-gradient(180deg, #FFFFFF 0%, #D3DADE 50%, #B9C2C8 100%);
+            border: 1px solid #7F8A93;
+            color: #1F2A33;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+        .metal-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(31, 42, 51, 0.15);
+        }
+        .metal-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-skybrand-mid selection:text-skybrand-navy">
+
+    <!-- 1. Barre de navigation fixe -->
+    <header class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-md border-b border-skybrand-mid/40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <a href="#accueil" class="flex items-center gap-2.5 group">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-skybrand-primary to-skybrand-dark flex items-center justify-center text-white font-extrabold text-lg shadow-sm group-hover:scale-105 transition-transform">
+                        IV
+                    </div>
+                    <span class="text-xl font-extrabold tracking-tight text-skybrand-navy">In<span class="text-skybrand-dark">Ventory</span></span>
+                </a>
+
+                <!-- Liens Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                    <a href="#fonctionnalites" class="hover:text-skybrand-dark transition-colors">Fonctionnalités</a>
+                    <a href="#flux-csv" class="hover:text-skybrand-dark transition-colors">Flux CSV</a>
+                    <a href="#securite" class="hover:text-skybrand-dark transition-colors">Sécurité</a>
+                    <a href="#contact" class="hover:text-skybrand-dark transition-colors">Contact</a>
+                </nav>
+
+                <!-- Bouton CTA -->
+                <div class="flex items-center gap-3">
+                    <a href="#contact" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-skybrand-dark text-white text-sm font-semibold hover:bg-[#125488] transition-colors shadow-sm">
+                        Demander une licence
+                    </a>
+                    <!-- Bouton Menu Mobile -->
+                    <button id="mobileMenuBtn" type="button" aria-label="Ouvrir le menu" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-skybrand-light">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Mobile -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-skybrand-mid/40 px-4 pt-2 pb-4 space-y-2 shadow-lg">
+            <a href="#fonctionnalites" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-skybrand-light">Fonctionnalités</a>
+            <a href="#flux-csv" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-skybrand-light">Flux CSV</a>
+            <a href="#securite" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-skybrand-light">Sécurité</a>
+            <a href="#contact" class="block px-3 py-2 rounded-lg text-sm font-semibold text-slate-700 hover:bg-skybrand-light">Contact</a>
+            <a href="#contact" class="block text-center mt-2 px-4 py-2.5 rounded-full bg-skybrand-dark text-white text-sm font-semibold">Demander une licence</a>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="accueil" class="hero-gradient pt-28 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- Colonne Texte -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <div class="inline-flex flex-wrap justify-center lg:justify-start gap-2 mb-6">
+                        <span class="px-3 py-1 rounded-full bg-white/90 text-skybrand-dark text-xs font-bold shadow-sm">Version 1.1</span>
+                        <span class="px-3 py-1 rounded-full bg-white/90 text-skybrand-dark text-xs font-bold shadow-sm">Android</span>
+                        <span class="px-3 py-1 rounded-full bg-white/90 text-emerald-700 text-xs font-bold shadow-sm">● Hors-ligne / SQLite</span>
+                    </div>
+
+                    <h1 class="text-5xl sm:text-6xl font-extrabold text-white tracking-tight drop-shadow-md">
+                        InVentory
+                    </h1>
+                    <p class="mt-3 text-xl sm:text-2xl font-semibold text-white/95 drop-shadow-sm">
+                        L'inventaire à portée de main
+                    </p>
+                    <p class="mt-5 text-base sm:text-lg text-skybrand-navy/85 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-medium">
+                        Application Android professionnelle de gestion de comptage de stock, multi-terminaux et sécurisée. Importez vos fichiers CSV, scannez en série et suivez les écarts en temps réel.
+                    </p>
+
+                    <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#contact" class="px-8 py-3.5 rounded-full bg-skybrand-dark text-white font-bold text-base shadow-lg hover:bg-[#125488] transition-all hover:-translate-y-0.5 text-center">
+                            Demander une licence
+                        </a>
+                        <a href="#fonctionnalites" class="metal-btn px-8 py-3.5 rounded-full font-bold text-base shadow-md text-center">
+                            Découvrir les fonctionnalités
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Colonne Maquette Smartphone -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-[300px] sm:w-[320px] rounded-[42px] bg-slate-900 p-3 shadow-phone border-4 border-slate-800">
+                        <!-- Encoche -->
+                        <div class="w-28 h-5 bg-slate-900 rounded-b-2xl mx-auto absolute top-3 left-1/2 -translate-x-1/2 z-20"></div>
+
+                        <!-- Écran de l'app -->
+                        <div class="rounded-[32px] overflow-hidden bg-gradient-to-b from-skybrand-primary via-skybrand-mid to-skybrand-light flex flex-col h-[560px]">
+                            <!-- TopBar App -->
+                            <div class="bg-white pt-7 pb-2.5 px-4 shadow-sm flex items-center justify-between">
+                                <div class="flex flex-col gap-1">
+                                    <span class="w-5 h-0.5 bg-skybrand-navy rounded"></span>
+                                    <span class="w-5 h-0.5 bg-skybrand-navy rounded"></span>
+                                    <span class="w-5 h-0.5 bg-skybrand-navy rounded"></span>
+                                </div>
+                                <div class="text-center">
+                                    <div class="flex items-center justify-center gap-1.5">
+                                        <div class="w-6 h-6 rounded-full bg-skybrand-dark text-white text-[10px] font-bold flex items-center justify-center">CK</div>
+                                        <div class="text-left leading-tight">
+                                            <div class="text-[11px] font-bold text-skybrand-navy">Chokri</div>
+                                            <div class="text-[9px] text-slate-500">Administrateur</div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-1 px-2 py-0.5 rounded bg-red-50 border border-red-400 text-red-700 text-[8px] font-bold">
+                                        Terminal n° 1 • Android
+                                    </div>
+                                </div>
+                                <div class="text-right text-[9px] font-bold text-skybrand-dark leading-tight">
+                                    12/12/2026<br>18:20
+                                </div>
+                            </div>
+
+                            <!-- Corps Liste Inventaire -->
+                            <div class="p-3 flex-1 flex flex-col gap-2.5 overflow-hidden">
+                                <div class="flex items-center justify-between">
+                                    <span class="metal-btn px-3 py-1 rounded-full text-[10px] font-bold">← Retour</span>
+                                    <span class="text-[10px] font-bold text-white drop-shadow">● Inventaire n° 14 ouvert</span>
+                                </div>
+
+                                <div class="text-white drop-shadow-sm">
+                                    <div class="text-sm font-extrabold leading-tight">Inventaire (10 946 articles)</div>
+                                    <div class="text-[10px] font-medium opacity-95">Le Camion — Tunis</div>
+                                </div>
+
+                                <!-- Barre de recherche simulée -->
+                                <div class="bg-white rounded-xl px-3 py-2 flex items-center gap-2 shadow-sm border border-skybrand-mid/50">
+                                    <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/>
+                                    </svg>
+                                    <input id="mockSearch" type="text" placeholder="Rechercher code ou code-barres..." class="w-full text-[11px] outline-none text-skybrand-navy bg-transparent">
+                                </div>
+
+                                <!-- Carte Liste d'articles -->
+                                <div id="mockList" class="bg-white/95 rounded-2xl p-2.5 flex-1 shadow-sm overflow-y-auto space-y-2.5 text-[11px]">
+                                    <!-- Rempli dynamiquement par JS -->
+                                </div>
+                            </div>
+
+                            <!-- Footer App -->
+                            <div class="text-center py-1.5 text-[9px] text-skybrand-dark font-medium">
+                                © 2026 InVentory • v1.1
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Section Fonctionnalités -->
+    <section id="fonctionnalites" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-skybrand-dark font-bold text-sm uppercase tracking-wider">Fonctionnalités</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-skybrand-navy">
+                    Tout ce qu'il faut pour un inventaire fiable et rapide
+                </h2>
+                <p class="mt-4 text-slate-600">
+                    Conçue pour les entrepôts, magasins et équipes terrain, InVentory fonctionne 100 % hors-ligne et assure une traçabilité totale de chaque comptage.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Carte 1 -->
+                <div class="p-6 rounded-2xl bg-[#F8FCFF] border border-skybrand-mid/35 shadow-card hover:shadow-soft transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 7V5a2 2 0 012-2h2m10 0h2a2 2 0 012 2v2m0 10v2a2 2 0 01-2 2h-2M7 21H5a2 2 0 01-2-2v-2M7 12h10"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Scan rapide & multi-codes</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Scan caméra fluide, mode multi-codes en rafale, saisie manuelle et liaison automatique des articles sans code-barres à leur référence.
+                    </p>
+                </div>
+
+                <!-- Carte 2 -->
+                <div class="p-6 rounded-2xl bg-[#F8FCFF] border border-skybrand-mid/35 shadow-card hover:shadow-soft transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Import & Export CSV</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Compatible Excel (UTF-8 / ISO-8859-1), détection intelligente des colonnes <code class="px-1 py-0.5 bg-white rounded text-xs text-skybrand-dark">code</code>, <code class="px-1 py-0.5 bg-white rounded text-xs text-skybrand-dark">cd_barre</code> / <code class="px-1 py-0.5 bg-white rounded text-xs text-skybrand-dark">cdbarre</code> et fusion de plusieurs fichiers CSV.
+                    </p>
+                </div>
+
+                <!-- Carte 3 -->
+                <div class="p-6 rounded-2xl bg-[#F8FCFF] border border-skybrand-mid/35 shadow-card hover:shadow-soft transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Gestion complète des inventaires</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Ouverture encadrée, calcul et coloration des écarts en temps réel, clôture avec export CSV automatique et historique consultable.
+                    </p>
+                </div>
+
+                <!-- Carte 4 -->
+                <div class="p-6 rounded-2xl bg-[#F8FCFF] border border-skybrand-mid/35 shadow-card hover:shadow-soft transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Multi-terminaux & Journal des scans</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Traçabilité précise par numéro de terminal, utilisateur et horodatage. Export CSV et remise à zéro du journal réservés à l'administrateur.
+                    </p>
+                </div>
+
+                <!-- Carte 5 -->
+                <div class="p-6 rounded-2xl bg-[#F8FCFF] border border-skybrand-mid/35 shadow-card hover:shadow-soft transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Sauvegarde & Restauration</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Protection complète de la base de données SQLite locale avec sauvegarde sécurisée et restauration fiable avec retour arrière en cas d'erreur.
+                    </p>
+                </div>
+
+                <!-- Carte 6 -->
+                <div class="p-6 rounded-2xl bg-[#F8FCFF] border border-skybrand-mid/35 shadow-card hover:shadow-soft transition-shadow">
+                    <div class="w-12 h-12 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center mb-4">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Contrôle d'accès par rôles</h3>
+                    <p class="mt-2 text-sm text-slate-600 leading-relaxed">
+                        Séparation stricte des droits entre Administrateur (ouverture, clôture, utilisateurs, sauvegardes) et Opérateur (comptage et consultation).
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Section "Comment ça marche" / Flux CSV -->
+    <section id="flux-csv" class="py-20 bg-[#F4F9FD] border-y border-skybrand-mid/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-skybrand-dark font-bold text-sm uppercase tracking-wider">Flux CSV & Méthode</span>
+                <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-skybrand-navy">
+                    Comment ça marche en 4 étapes
+                </h2>
+                <p class="mt-4 text-slate-600">
+                    Un processus simple et structuré pour passer de votre fichier de stock Excel au rapport d'écarts final.
+                </p>
+            </div>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-skybrand-mid/30 relative">
+                    <div class="w-10 h-10 rounded-full bg-skybrand-dark text-white font-extrabold flex items-center justify-center mb-4">1</div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Ouvrir un inventaire</h3>
+                    <p class="mt-2 text-sm text-slate-600">Renseignez le demandeur et le lieu. L'application prépare une session propre et horodatée.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-skybrand-mid/30 relative">
+                    <div class="w-10 h-10 rounded-full bg-skybrand-dark text-white font-extrabold flex items-center justify-center mb-4">2</div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Importer le stock CSV</h3>
+                    <p class="mt-2 text-sm text-slate-600">Chargez votre fichier CSV (<code class="text-xs bg-skybrand-light px-1 rounded">code;cdbarre;name;qtyinit;qty</code>) en un clic depuis le téléphone.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-skybrand-mid/30 relative">
+                    <div class="w-10 h-10 rounded-full bg-skybrand-dark text-white font-extrabold flex items-center justify-center mb-4">3</div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Scanner & compter</h3>
+                    <p class="mt-2 text-sm text-slate-600">Scannez vos articles en rafale ou recherchez-les par code. Les écarts se mettent à jour instantanément.</p>
+                </div>
+                <div class="bg-white rounded-2xl p-6 shadow-card border border-skybrand-mid/30 relative">
+                    <div class="w-10 h-10 rounded-full bg-skybrand-dark text-white font-extrabold flex items-center justify-center mb-4">4</div>
+                    <h3 class="text-lg font-bold text-skybrand-navy">Clôturer & exporter</h3>
+                    <p class="mt-2 text-sm text-slate-600">Prévisualisez puis exportez automatiquement l'inventaire et le journal des scans dans Téléchargements.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Section Sécurité & Activation -->
+    <section id="securite" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="text-skybrand-dark font-bold text-sm uppercase tracking-wider">Sécurité & Licence</span>
+                    <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-skybrand-navy">
+                        Un contrôle strict sur chaque terminal
+                    </h2>
+                    <p class="mt-4 text-slate-600 leading-relaxed">
+                        InVentory protège votre déploiement grâce à une signature cryptographique ECDSA unique à chaque appareil et un verrouillage géographique optionnel.
+                    </p>
+
+                    <div class="mt-8 space-y-5">
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0-1.657 1.343-3 3-3m-6 6v-2a4 4 0 118 0v2m-9 0h10a2 2 0 012 2v4a2 2 0 01-2 2H6a2 2 0 01-2-2v-4a2 2 0 012-2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-skybrand-navy">Activation par clé cryptographique</h3>
+                                <p class="mt-1 text-sm text-slate-600">
+                                    Chaque téléphone génère un code appareil unique (<code class="px-1.5 py-0.5 bg-skybrand-light rounded text-skybrand-dark font-semibold">INV-XXXX-XXXX</code>). La clé d'activation signée déverrouille uniquement ce terminal.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-4">
+                            <div class="flex-shrink-0 w-11 h-11 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a2 2 0 01-2.828 0l-4.243-4.243a8 8 0 1111.314 0z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-base font-bold text-skybrand-navy">Zone GPS autorisée (optionnelle)</h3>
+                                <p class="mt-1 text-sm text-slate-600">
+                                    Définissez la position GPS de votre entrepôt et un rayon configurable : l'application vérifie que le terminal se trouve bien dans le périmètre autorisé.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Carte visuelle Code Appareil -->
+                <div class="rounded-3xl bg-gradient-to-br from-skybrand-dark to-[#0F4C81] p-8 text-white shadow-soft">
+                    <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+                        <span class="text-sm font-semibold text-skybrand-mid">Exemple de licence terminal</span>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-400/20 text-emerald-200 text-xs font-bold">Vérification ECDSA</span>
+                    </div>
+                    <div class="space-y-4">
+                        <div>
+                            <div class="text-xs uppercase tracking-wider text-skybrand-mid/80 font-semibold">Code appareil</div>
+                            <div class="mt-1 font-mono text-2xl font-bold tracking-widest">INV-DAAF-9875</div>
+                        </div>
+                        <div class="bg-white/10 rounded-xl p-4">
+                            <div class="text-xs text-skybrand-mid/90 font-semibold mb-1">Clé d'activation signée</div>
+                            <div class="font-mono text-xs break-all text-white/90">
+                                MEQCIBOTep7HOpEFcRFLYNQ5IUlC70MgtK91c7HwhrP5cyS/AiA7LrQNOX0F4yomCDUJbKkHq86yUHzI9dbF33TD7YuZiw==
+                            </div>
+                        </div>
+                        <p class="text-xs text-skybrand-mid/90">
+                            Une seule APK pour tous vos appareils : seul le code d'activation est propre à chaque téléphone.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Section Contact & Demande de licence -->
+    <section id="contact" class="py-20 bg-[#F4F9FD] border-t border-skybrand-mid/30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <!-- Coordonnées -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div>
+                        <span class="text-skybrand-dark font-bold text-sm uppercase tracking-wider">Contact & Licence</span>
+                        <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-skybrand-navy">
+                            Demander votre licence InVentory
+                        </h2>
+                        <p class="mt-3 text-slate-600 leading-relaxed">
+                            Besoin d'une clé d'activation pour votre terminal ou d'une démonstration ? Contactez directement l'éditeur.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 shadow-card border border-skybrand-mid/30 space-y-4">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-10 h-10 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center font-bold">CK</div>
+                            <div>
+                                <div class="text-xs text-slate-500 font-medium">Responsable</div>
+                                <div class="text-sm font-bold text-skybrand-navy">KHALSI - Chokri</div>
+                            </div>
+                        </div>
+                        <a href="tel:+21658737617" class="flex items-center gap-3.5 group">
+                            <div class="w-10 h-10 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center group-hover:bg-skybrand-dark group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 font-medium">Téléphone</div>
+                                <div class="text-sm font-bold text-skybrand-navy group-hover:text-skybrand-dark">+216 58 73 76 17</div>
+                            </div>
+                        </a>
+                        <a href="mailto:chokri.khalsi@gmail.com" class="flex items-center gap-3.5 group">
+                            <div class="w-10 h-10 rounded-xl bg-skybrand-light text-skybrand-dark flex items-center justify-center group-hover:bg-skybrand-dark group-hover:text-white transition-colors">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500 font-medium">E-mail</div>
+                                <div class="text-sm font-bold text-skybrand-navy group-hover:text-skybrand-dark">chokri.khalsi@gmail.com</div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Formulaire -->
+                <div class="lg:col-span-7">
+                    <form id="licenseForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-soft border border-skybrand-mid/30 space-y-5">
+                        <div class="grid sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-semibold text-skybrand-navy mb-1.5">Nom complet *</label>
+                                <input id="name" name="name" type="text" required placeholder="Votre nom ou société" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-skybrand-primary focus:ring-2 focus:ring-skybrand-mid/50 outline-none text-sm">
+                            </div>
+                            <div>
+                                <label for="contactInfo" class="block text-sm font-semibold text-skybrand-navy mb-1.5">Téléphone / E-mail *</label>
+                                <input id="contactInfo" name="contactInfo" type="text" required placeholder="+216 ... ou email@..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-skybrand-primary focus:ring-2 focus:ring-skybrand-mid/50 outline-none text-sm">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="deviceCode" class="block text-sm font-semibold text-skybrand-navy mb-1.5">Code appareil <span class="text-slate-400 font-normal">(optionnel)</span></label>
+                            <input id="deviceCode" name="deviceCode" type="text" placeholder="Ex : INV-DAAF-9875" class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-skybrand-primary focus:ring-2 focus:ring-skybrand-mid/50 outline-none text-sm font-mono uppercase">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-semibold text-skybrand-navy mb-1.5">Message *</label>
+                            <textarea id="message" name="message" rows="4" required placeholder="Nombre de terminaux souhaités, question technique..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 focus:border-skybrand-primary focus:ring-2 focus:ring-skybrand-mid/50 outline-none text-sm resize-none"></textarea>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-skybrand-dark text-white font-bold text-sm hover:bg-[#125488] transition-colors shadow-md">
+                            Envoyer la demande
+                        </button>
+
+                        <!-- Feedback visuel -->
+                        <div id="formFeedback" class="hidden rounded-xl p-4 text-sm font-medium bg-emerald-50 text-emerald-800 border border-emerald-200"></div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Pied de page -->
+    <footer class="bg-skybrand-navy text-white py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-300">
+            <div class="font-semibold text-white">InVentory</div>
+            <div>© 2026 InVentory — Tous droits réservés • v1.1</div>
+        </div>
+    </footer>
+
+    <!-- Scripts interactifs -->
+    <script>
+        // Menu mobile
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        mobileMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+        });
+
+        // Maquette interactive de la liste d'inventaire
+        const sampleItems = [
+            { name: 'Silent bloc 113H', code: '1368681', barcode: '', init: 2, qty: 2, ts: '12/12/2026 18:10' },
+            { name: '3/4 Impact Wrench', code: 'BOVCL1586', barcode: '3661234567890', init: 10, qty: 12, ts: '12/12/2026 18:14' },
+            { name: 'Filtre à huile HF-204', code: 'FLT-204', barcode: '6194001234567', init: 8, qty: 7, ts: '12/12/2026 18:18' }
+        ];
+
+        const mockList = document.getElementById('mockList');
+        const mockSearch = document.getElementById('mockSearch');
+
+        function renderMockItems(filter = '') {
+            const q = filter.trim().toLowerCase();
+            const filtered = sampleItems.filter(item =>
+                item.code.toLowerCase().includes(q) ||
+                item.barcode.toLowerCase().includes(q) ||
+                item.name.toLowerCase().includes(q)
+            );
+            if (!filtered.length) {
+                mockList.innerHTML = `<div class="text-center text-slate-400 py-6">Aucun article trouvé</div>`;
+                return;
+            }
+            mockList.innerHTML = filtered.map(item => {
+                const gap = item.qty - item.init;
+                const gapText = gap > 0 ? `+${gap}` : `${gap}`;
+                const gapColor = gap > 0 ? 'text-emerald-700' : gap < 0 ? 'text-red-700' : 'text-slate-500';
+                return `
+                    <div class="pb-2 border-b border-slate-100 last:border-b-0 last:pb-0">
+                        <div class="font-bold text-skybrand-navy">${item.name}</div>
+                        <div class="text-[10px] text-slate-600">
+                            Code : ${item.code}${item.barcode ? ` &nbsp; Cd : ${item.barcode}` : ''}
+                        </div>
+                        <div class="text-[10px] text-slate-700 mt-0.5">
+                            Initiale : <strong>${item.init}</strong> &nbsp;
+                            Qté : <strong>${item.qty}</strong> &nbsp;
+                            Écart : <strong class="${gapColor}">${gapText}</strong>
+                        </div>
+                        <div class="text-[9px] text-slate-400 mt-0.5">Modifié : ${item.ts}</div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        renderMockItems();
+        mockSearch.addEventListener('input', e => renderMockItems(e.target.value));
+
+        // Formulaire de demande de licence (feedback visuel)
+        const licenseForm = document.getElementById('licenseForm');
+        const formFeedback = document.getElementById('formFeedback');
+
+        licenseForm.addEventListener('submit', e => {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const device = document.getElementById('deviceCode').value.trim().toUpperCase();
+            formFeedback.classList.remove('hidden');
+            formFeedback.innerHTML = `Merci <strong>${name}</strong> ! Votre demande${device ? ` pour le code appareil <code class="font-mono font-bold">${device}</code>` : ''} a bien été enregistrée. Vous pouvez aussi nous joindre directement au <strong>+216 58 73 76 17</strong>.`;
+            licenseForm.reset();
+        });
+    </script>
+</body>
+</html>
