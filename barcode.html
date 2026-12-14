@@ -534,6 +534,24 @@
     <!-- Application Logic -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
+            // Vérification du domaine autorisé (inclut les tests en local : file://, localhost, 127.0.0.1)
+            const ALLOWED_HOSTS = [
+                'inventory-suite.github.io',
+                'localhost',
+                '127.0.0.1'
+            ];
+            if (window.location.protocol !== 'file:' && !ALLOWED_HOSTS.includes(window.location.hostname)) {
+                document.body.innerHTML = `
+                    <div style="font-family: Inter, system-ui, sans-serif; max-width: 520px; margin: 80px auto; padding: 28px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08); text-align: center;">
+                        <h2 style="margin: 0 0 10px; font-size: 20px; font-weight: 700; color: #0f172a;">Accès restreint</h2>
+                        <p style="margin: 0; font-size: 14px; color: #475569; line-height: 1.5;">
+                            Cet outil est réservé au site officiel <strong>inventory-suite.github.io</strong> (et aux tests en local).
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
             // Initialize Lucide icons
             lucide.createIcons();
 
